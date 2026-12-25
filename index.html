@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanban Board | Task Manager</title>
+    <meta name="description" content="A modern Trello-style Kanban board for managing tasks efficiently" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Header bar -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-icon" data-icon="board" data-icon-size="24"></span>
+          <h1 class="brand-title">Kanban</h1>
+        </div>
+        <button
+          type="button"
+          class="icon-button"
+          id="add-task-btn"
+          title="Create Task"
+          aria-label="Create task"
+        >
+          <span data-icon="plus" data-icon-size="18"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Modal -->
+    <div id="modal-overlay" class="modal-overlay is-hidden">
+      <div id="task-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modal-title">
+            <span id="modal-icon" class="modal-title-icon"></span>
+            <span id="modal-title-text">Create New Task</span>
+          </h2>
+          <button type="button" class="modal-close" id="close-modal-btn" aria-label="Close">
+            <span data-icon="close" data-icon-size="18"></span>
+          </button>
+        </div>
+
+        <form id="task-form" class="task-form" novalidate>
+          <div class="form-group">
+            <label for="task-title">
+              <span class="label-icon" data-icon="heading" data-icon-size="14"></span>
+              Task Title <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              id="task-title"
+              name="title"
+              placeholder="What needs to be done?"
+              autocomplete="off"
+              maxlength="120"
+            />
+            <p id="title-error" class="error-text is-hidden"></p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task-priority">
+                <span class="label-icon" data-icon="flag" data-icon-size="14"></span>
+                Priority
+              </label>
+              <select id="task-priority" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="task-due-date">
+                <span class="label-icon" data-icon="calendar" data-icon-size="14"></span>
+                Due Date
+              </label>
+              <input type="date" id="task-due-date" name="dueDate" />
+              <p id="date-error" class="error-text is-hidden"></p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="task-description">
+              <span class="label-icon" data-icon="alignLeft" data-icon-size="14"></span>
+              Description
+            </label>
+            <textarea
+              id="task-description"
+              name="description"
+              placeholder="Add more details about this task..."
+              rows="3"
+              maxlength="500"
+            ></textarea>
+            <div class="char-count-row">
+              <p id="description-error" class="error-text is-hidden"></p>
+              <p id="char-count" class="char-count">0/500</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn--ghost" id="cancel-btn">Cancel</button>
+            <button type="submit" class="btn btn--primary" id="submit-btn">
+              <span id="submit-btn-icon" class="btn-icon"></span>
+              <span id="submit-btn-text">Add Task</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Board -->
+    <main class="board-area">
+      <div id="columns-container" class="board"></div>
+    </main>
+
+    <footer class="app-footer">
+      <p class="footer-text">
+        Made with<span class="heart" data-icon="heart" data-icon-size="16"></span> by Tasneem Shaban
+      </p>
+    </footer>
+
+    <!-- Compiled from the TypeScript files in src/ (see README.md). Order matters. -->
+    <script defer src="dist/types.js"></script>
+    <script defer src="dist/icons.js"></script>
+    <script defer src="dist/dom.js"></script>
+    <script defer src="dist/storage.js"></script>
+    <script defer src="dist/store.js"></script>
+    <script defer src="dist/format.js"></script>
+    <script defer src="dist/renderer.js"></script>
+    <script defer src="dist/app.js"></script>
+  </body>
+</html>
